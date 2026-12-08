@@ -38,55 +38,8 @@ def footer(canvas, doc):
 
 
 def build_pdf():
-    out = DOCS / "final_report.pdf"
-    styles = getSampleStyleSheet()
-    styles.add(ParagraphStyle(name="CoverTitle", parent=styles["Title"], fontName="Helvetica-Bold", fontSize=25, leading=30, textColor=colors.HexColor("#10253F"), alignment=TA_LEFT, spaceAfter=9))
-    styles.add(ParagraphStyle(name="Deck", parent=styles["Normal"], fontSize=12, leading=18, textColor=colors.HexColor("#526678"), spaceAfter=9))
-    styles.add(ParagraphStyle(name="H1x", parent=styles["Heading1"], fontName="Helvetica-Bold", fontSize=16, leading=20, textColor=colors.HexColor("#10253F"), spaceBefore=6, spaceAfter=8))
-    styles.add(ParagraphStyle(name="H2x", parent=styles["Heading2"], fontName="Helvetica-Bold", fontSize=11, leading=14, textColor=colors.HexColor("#2678B8"), spaceBefore=5, spaceAfter=4))
-    styles.add(ParagraphStyle(name="Bodyx", parent=styles["BodyText"], fontSize=9.2, leading=13.4, textColor=colors.HexColor("#213447"), spaceAfter=5))
-    styles.add(ParagraphStyle(name="Smallx", parent=styles["BodyText"], fontSize=8, leading=10.5, textColor=colors.HexColor("#526678")))
-    styles.add(ParagraphStyle(name="Callout", parent=styles["BodyText"], fontSize=9, leading=13, textColor=colors.HexColor("#213447"), backColor=colors.HexColor("#EAF3F8"), borderPadding=8, spaceBefore=4, spaceAfter=8))
-    doc = SimpleDocTemplate(str(out), pagesize=A4, rightMargin=19*mm, leftMargin=19*mm, topMargin=18*mm, bottomMargin=21*mm, title="TonyPi Stair Task — Final Report")
-    S=[]
-    S += [Spacer(1, 18*mm), Paragraph("TONYPI PRO", styles["Smallx"]), Paragraph("Learning a stair-climbing policy", styles["CoverTitle"]), Paragraph("Project report | Working draft for final evidence insertion", styles["Deck"]), Spacer(1, 5*mm)]
-    cover = Table([[Paragraph("TASK", styles["Smallx"]), Paragraph("Train and deploy a learned control policy for the robot to approach, climb, cross the landing and descend a stair structure.", styles["Bodyx"])], [Paragraph("PLATFORM", styles["Smallx"]), Paragraph("TonyPi Pro; Raspberry Pi 5; head and leg cameras; IMU; bus servos.", styles["Bodyx"])], [Paragraph("EVIDENCE STATUS", styles["Smallx"]), Paragraph("Project proposal and week-two report reviewed. Final dataset, selected checkpoint and quantitative policy evaluation are not yet present in this workspace.", styles["Bodyx"]) ]], colWidths=[34*mm, 128*mm])
-    cover.setStyle(TableStyle([("BACKGROUND",(0,0),(0,-1),colors.HexColor("#EAF3F8")),("VALIGN",(0,0),(-1,-1),"TOP"),("BOX",(0,0),(-1,-1),0.5,colors.HexColor("#D9E3EA")),("INNERGRID",(0,0),(-1,-1),0.4,colors.HexColor("#D9E3EA")),("LEFTPADDING",(0,0),(-1,-1),8),("RIGHTPADDING",(0,0),(-1,-1),8),("TOPPADDING",(0,0),(-1,-1),9),("BOTTOMPADDING",(0,0),(-1,-1),7)]))
-    S += [cover, Spacer(1, 10*mm), Paragraph("Report map", styles["H2x"]), Paragraph("Task definition · six project steps · results · individual contributions · reproducibility and remaining evidence", styles["Bodyx"]), PageBreak()]
-
-    def heading(title, subtitle=None):
-        S.append(Paragraph(title, styles["H1x"]))
-        if subtitle: S.append(Paragraph(subtitle, styles["Bodyx"]))
-    def step(title, body):
-        S.append(Paragraph(title, styles["H2x"]))
-        S.append(Paragraph(body, styles["Bodyx"]))
-    heading("Task definition", "Project scope and success criteria")
-    S += [Paragraph("Objective", styles["H2x"]), Paragraph("Develop a data-driven policy that lets TonyPi Pro traverse a stair task using synchronized visual and proprioceptive observations, then assess it on the physical robot.", styles["Bodyx"]), Paragraph("Operational task", styles["H2x"]), Paragraph("Start at a marked position on level ground; approach the first riser; climb to the landing; cross it; descend; and stop at the marked finish. A trial is counted as completed only if the robot reaches the finish without falling or requiring a human recovery.", styles["Bodyx"]), Paragraph("Observations and actions", styles["H2x"]), Paragraph("The project materials describe two camera views, measured servo positions and six-axis IMU readings. The recorded action representation and final deployment pathway must be confirmed against the final dataset and selected checkpoint before this section is frozen.", styles["Bodyx"]), Paragraph("Evaluation protocol", styles["H2x"]), Paragraph("The week-two deck proposes ten trials, a 45-second timeout and a pass threshold of eight successful trials. These are proposed criteria, not verified final results. Record the actual protocol and report completion rate, falls, time, intervention and failure stage.", styles["Callout"]), PageBreak()]
-
-    heading("Six project steps", "The working structure below follows the available project materials; replace it if the course rubric specifies a different sequence.")
-    step("1 · Define the task", "Specify the stair geometry, start and finish markers, task direction, reset conditions and trial success criteria. Record stair dimensions and the allowed assistance policy: [INSERT VERIFIED VALUES].")
-    step("2 · Prepare the platform", "Configure the TonyPi Pro, Raspberry Pi 5, cameras, IMU, servo bus and stair rig. Confirm camera identity, sensor availability, robot stance and a safe physical stop procedure before recording or deployment.")
-    step("3 · Collect demonstrations", "Use joystick teleoperation to demonstrate approach, ascent, landing traversal and descent. The source materials describe two cameras, servo state, IMU and command labels. The week-two report documents a 669-frame, 44.5-second episode at 15 fps; it does not establish the final dataset size.")
-    step("4 · Validate and prepare data", "Check frame alignment, timestamps, episode boundaries, missing values, camera views, sensor ranges and action-to-state tracking. The week-two report describes signal plots and a working recording path; final dataset validation and sample count remain to be inserted.")
-    step("5 · Train and select a policy", "Train on the approved demonstration split, preserve the configuration and logs, compare candidate checkpoints on held-out episodes, and select one checkpoint using a documented metric. Add final model type, settings, compute, training duration and checkpoint identifier here: [PENDING SOURCE/LOGS].")
-    step("6 · Deploy and evaluate", "Begin in observation-only mode, then run a supervised physical trial after the safety checklist passes. Evaluate both stair directions if in scope. Enter trial-level outcomes and aggregate metrics only after the run log is available.")
-    S += [Spacer(1,3*mm), Paragraph("Evidence boundary", styles["H2x"]), Paragraph("Planning targets, one-episode recorder evidence and final policy performance are different evidence levels. This report keeps them separate; no final success rate is claimed without trial records.", styles["Callout"]), PageBreak()]
-
-    heading("Results", "What the reviewed material supports today")
-    rows=[["Evidence item","Reported value","Status"],["Pilot capture","669 frames; 44.5 s; 15 fps; two camera views","Reported in week-two deck"],["Sensors","16 servo positions and six IMU axes in week-two specification","Confirm against final data"],["Pilot demonstrations","One episode shown in recorder evidence","Not the final dataset count"],["Training","Training had started; no final selected checkpoint or metrics provided","Pending logs/checkpoint"],["Physical policy trials","10 trials / 45 s timeout / 8 of 10 pass proposed","Protocol target only; outcomes pending"]]
-    t=Table([[Paragraph(str(c),styles["Smallx"]) for c in row] for row in rows],colWidths=[35*mm,81*mm,46*mm],repeatRows=1)
-    t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#10253F")),("TEXTCOLOR",(0,0),(-1,0),colors.white),("GRID",(0,0),(-1,-1),0.4,colors.HexColor("#D9E3EA")),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#F5F8FA")]),("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),7),("RIGHTPADDING",(0,0),(-1,-1),7),("TOPPADDING",(0,0),(-1,-1),7),("BOTTOMPADDING",(0,0),(-1,-1),7)]))
-    S += [t, Spacer(1,5*mm), Paragraph("Final result summary",styles["H2x"]), Paragraph("Completion: [N/N] · falls: [N] · human interventions: [N] · median completion time: [s] · checkpoint: [identifier] · evaluation date: [date]. Attach the trial table and failure notes when the evaluation log is provided.",styles["Callout"]), Paragraph("Limitations",styles["H2x"]), Paragraph("The current evidence packet is an interim report and proposal, not a complete final experiment record. Final dataset statistics, reproducible training configuration, selected checkpoint, held-out evaluation and full names/roles require source materials or team confirmation.",styles["Bodyx"]), PageBreak()]
-
-    heading("Individual contributions", "Names and role allocation transcribed from the week-two report; confirm full names and actual work before submission.")
-    rows=[["Member label","Contribution recorded in the project slide","Output"],["THACH","Define policy and experiment plan; implement training/deployment code; train, tune and select the checkpoint.","Policy and training report"],["DUC","Set up robot, cameras, IMU, servos and stair rig; collect and label demonstrations; check synchronization; contribute recorder/deployment work.","Working robot and raw data"],["LE","Consolidate and format data; build validation tools; support model code and deployment; prepare slides and documentation.","Training-ready data and deployment"]]
-    t=Table([[Paragraph(str(c),styles["Smallx"]) for c in row] for row in rows],colWidths=[28*mm,99*mm,35*mm],repeatRows=1)
-    t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#10253F")),("TEXTCOLOR",(0,0),(-1,0),colors.white),("GRID",(0,0),(-1,-1),0.4,colors.HexColor("#D9E3EA")),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#F5F8FA")]),("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),7),("RIGHTPADDING",(0,0),(-1,-1),7),("TOPPADDING",(0,0),(-1,-1),8),("BOTTOMPADDING",(0,0),(-1,-1),8)]))
-    S += [t, Spacer(1,5*mm), Paragraph("Contribution statement",styles["H2x"]), Paragraph("[Replace each label with the member's preferred full name. Confirm individual ownership, shared tasks, and who performed final physical trials. Add any additional contributors and acknowledgements.]",styles["Bodyx"]), PageBreak()]
-
-    heading("Reproducibility and deliverables")
-    S += [Paragraph("Repository layout",styles["H2x"]), Paragraph("Source scripts are organized under pc/ for workstation workflows, pi/ for robot-side workflows, new_policy/ for the newer history-based experiment and tools/ for analysis utilities. The uploaded code bundle explicitly states that the dataset is not included.",styles["Bodyx"]), Paragraph("Reproduction record to complete",styles["H2x"]), Paragraph("Python and package versions: [PENDING] · operating systems: [PENDING] · dataset link/version: [PENDING] · exact training command and configuration: [PENDING] · random seed: [PENDING] · checkpoint path and hash: [PENDING] · deployment command: [PENDING] · robot firmware and calibration: [PENDING].",styles["Callout"]), Paragraph("Artifacts",styles["H2x"]), Paragraph("Dataset: [ADD LINK / LOCATION] · Training logs and checkpoints: [ADD REPOSITORY PATH] · Demo video: demo_tonyPI.mp4 · Source code: tonypi_code/ · This report: docs/final_report.pdf · Slides: docs/project_presentation.pptx · Operation Manual: docs/operation_manual.pptx.",styles["Bodyx"]), Paragraph("Source material",styles["H2x"]), Paragraph("Interim project proposal and week-two progress presentation supplied in the project folder. These are planning and progress materials. Replace this note with stable repository references in the submission copy.",styles["Smallx"]), Spacer(1,5*mm), Paragraph("Finalization checklist",styles["H2x"]), Paragraph("Insert final dataset and training evidence; verify the trial-level results; confirm member names and contribution statements; confirm robot stop controls and deployment settings; replace each [PENDING] field; ensure slide and report statements agree.",styles["Bodyx"])]
-    doc.build(S, onFirstPage=footer, onLaterPages=footer)
+    from build_final_report import build_pdf as build
+    return build()
 
 
 def add_bg(slide, color=NAVY):
@@ -317,3 +270,4 @@ def build_manual_ubuntu():
 if __name__ == "__main__":
     build_pdf(); build_project_deck(); build_manual_ubuntu()
     print("Created:", *(str(p) for p in sorted(DOCS.glob("*"))), sep="\n")
+
