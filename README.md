@@ -149,4 +149,3 @@ The interim project slides show one 669-frame, 44.5-second recording at 15 fps a
 ## License and attribution
 
 Add the project team's approved license and third-party notices before public release. Confirm whether the demo video and robot imagery may be shared publicly.
-

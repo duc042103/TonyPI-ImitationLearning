@@ -1,0 +1,12 @@
+# Local run output and temporary render previews
+tmp/
+__pycache__/
+*.py[cod]
+
+# Local-only run configuration; commit the sanitized template instead
+configs/pipeline.yaml
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini

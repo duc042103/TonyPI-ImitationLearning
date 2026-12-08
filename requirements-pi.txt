@@ -1,0 +1,7 @@
+# Install OpenCV and the base scientific stack from Ubuntu packages first.
+# Hiwonder SDK is supplied by the TonyPi robot image, not PyPI.
+numpy<2
+pandas
+pyarrow<18
+pygame
+onnxruntime

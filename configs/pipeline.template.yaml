@@ -1,0 +1,42 @@
+# Copy this file to pipeline.yaml for a specific run and fill every field.
+# Do not commit credentials or private dataset paths.
+project:
+  name: tonypi_stair_task
+  task_definition: "[approach, ascend, cross landing, descend, stop]"
+
+robot:
+  platform: "TonyPi Pro"
+  compute: "[Raspberry Pi 5 / workstation details]"
+  firmware_version: "[required]"
+  servo_channels: "[verify against the final recording]"
+  cameras:
+    head: "[device mapping, resolution, orientation]"
+    leg: "[device mapping, resolution, orientation]"
+  imu_axes: "[verify order, units and sign convention]"
+
+data:
+  dataset_uri: "[required]"
+  dataset_version: "[required]"
+  fps: "[required]"
+  train_episodes: []
+  validation_episodes: []
+  held_out_episodes: []
+
+training:
+  entry_point: "[required]"
+  command: "[exact shell command]"
+  seed: "[required]"
+  settings: {}
+  output_directory: "[required]"
+
+selected_policy:
+  checkpoint: "[required]"
+  sha256: "[required]"
+  metadata_file: "[required]"
+
+evaluation:
+  protocol_version: "[required]"
+  trials: "[required]"
+  timeout_seconds: "[required]"
+  success_definition: "[required]"
+  results_file: "[required]"
