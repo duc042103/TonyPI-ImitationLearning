@@ -157,6 +157,10 @@ Use the Pi-side deployment script that matches the selected model format. The co
 
 The v678 offline training metrics and selected class recalls are included above and in `pc/final_v678/policy/training/train_run.log`. The supplied bundle does not include a physical trial log or the large video and binary model files, so no real-robot success rate is claimed. The existing report, presentation and PowerPoint operation manual were not regenerated from this bundle.
 
+## Authors
+
+Tran Buu Thach Nguyen · Anh Duc Pham · Hung Le Nguyen
+
 ## License and attribution
 
 Add the project team's approved license and third-party notices before public release. Confirm whether the demo video and robot imagery may be shared publicly.

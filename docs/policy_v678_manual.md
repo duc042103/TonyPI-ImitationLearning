@@ -1,5 +1,7 @@
 # v678 command policy: reproduction and operation manual
 
+**Authors:** Tran Buu Thach Nguyen · Anh Duc Pham · Hung Le Nguyen
+
 ## What this policy does
 
 The v678 classifier reads the head and leg RGB cameras plus 16 servo-state values, then chooses one of seven command labels. The model input sizes are head 480×640 and leg 640×480. Class order is defined in `artifacts/v678/cmd_v678_tonypi.json`; keep that JSON beside the matching ONNX model.
