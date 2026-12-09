@@ -1,4 +1,4 @@
-# TonyPi Pro Stair Task
+﻿# TonyPi Pro Stair Task
 
 Code and reporting files for collecting demonstrations, preparing training data, training a robot policy, and running supervised trials on TonyPi Pro.
 
@@ -172,5 +172,4 @@ Add the project team's approved license and third-party notices before public re
 
 - [`docs/preparation_checklist.md`](docs/preparation_checklist.md) — local Ubuntu workstation, TonyPi/Pi, joystick, stair course, model, and safety readiness.
 - [`docs/code_guide_v678.md`](docs/code_guide_v678.md) — how the recorder, v678 labeling, training/export, and Pi deployment scripts fit together.
-- [`docs/slide_redesign_prompt.md`](docs/slide_redesign_prompt.md) — a reusable prompt to redesign the operation manual and project presentation with stable typography and more diagrams.
 - [`docs/final_report.docx`](docs/final_report.docx) — editable report source; physical trial outcomes are still pending.
