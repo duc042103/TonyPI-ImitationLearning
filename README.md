@@ -593,23 +593,33 @@ The report template is `docs/final_report.docx` (PDF: `docs/final_report.pdf`). 
 
 ## 15. Repository structure
 
+The repository is organized into five top-level folders; each has its own `README.md`.
+
 | Path | Content |
 |---|---|
-| `pi/` | Raspberry Pi scripts: recorder `record_newformat.py` (use this version), `check_dataset.py`, `deploy_cmd.py`, `deploy_cmd_dryrun.py`, `diag_cmd_inputs.py` |
-| `pc/staircmd/labeling/` | Label generation: `label_next.py`, `tailfeat.py`, `relabel_staircmd.py`, `merge_staircmd.py` |
-| `pc/staircmd/policy/training/` | `build_cache.py`, model `train_cmd_full.py`, `train.py`, `cmp_models.py`, `export_staircmd.py`, `train_run.log` |
-| `pc/staircmd/policy/pi_scripts/` | Robot runtime: `deploy_joystick.py`, `policy_runner.py`, `Joystick_policy.py`, `deploy_v67_live.py` |
-| `artifacts/staircmd_v1/` | StairCmd v1: `staircmd_v1.onnx`, `staircmd_v1.json`, `staircmd_v1.pt` (Git LFS) |
-| `data/staircmd_v1/dataset/` | LeRobot v3.0 dataset: 83 Parquet files, 166 MP4 videos, `meta/events/` (Git LFS) |
-| `data/staircmd_v1/labeling/` | Label files and end-scene similarity scores |
-| `data/staircmd_v1/SHA256SUMS` | Checksums of the dataset and model files |
-| `pc/` (other files) | Earlier experiments: ACT policy (`train_tonypi_act.py`, `export_act_onnx.py`), smaller classifiers, plotting |
-| `pc/tonypi_project/` | Earlier copies of the Pi tools, plus `view_2cams.py`, `calib_camera.py`, `replay.py`, `replay_cmd.py`, `train_act.py` |
-| `new_policy/` | Experiment: command history instead of servo state as input |
-| `tools/` | Report and slide builders, command plots |
-| `docs/` | Final report, presentation, operation manual, [StairCmd manual](docs/staircmd_manual.md), [code guide](docs/code_guide_staircmd.md), [preparation checklist](docs/preparation_checklist.md) |
-| `configs/pipeline.template.yaml` | Template for recording the exact configuration of a run |
+| `source_code/` | **All source code** (see [`source_code/README.md`](source_code/README.md)) |
+| `source_code/pi/` | Raspberry Pi scripts: recorder `record_newformat.py` (use this version), `check_dataset.py`, `deploy_cmd.py`, `deploy_cmd_dryrun.py`, `diag_cmd_inputs.py` |
+| `source_code/pc/staircmd/labeling/` | Label generation: `label_next.py`, `tailfeat.py`, `relabel_staircmd.py`, `merge_staircmd.py` |
+| `source_code/pc/staircmd/policy/training/` | `build_cache.py`, `train_cmd_full.py`, `train.py`, `cmp_models.py`, `export_staircmd.py`, `train_run.log` |
+| `source_code/pc/staircmd/policy/pi_scripts/` | Robot runtime: `deploy_joystick.py`, `policy_runner.py`, `Joystick_policy.py`, `deploy_v67_live.py` |
+| `source_code/pc/` (other files) | Earlier experiments: ACT policy (`train_tonypi_act.py`, `export_act_onnx.py`), smaller classifiers, plotting |
+| `source_code/pc/tonypi_project/` | Earlier copies of the Pi tools, plus `view_2cams.py`, `calib_camera.py`, `replay.py`, `replay_cmd.py`, `train_act.py` |
+| `source_code/new_policy/` | Experiment: command history instead of servo state as input |
+| `source_code/tools/` | Report and slide builders, command plots |
+| `source_code/configs/pipeline.template.yaml` | Template for recording the exact configuration of a run |
+| `source_code/code_guide_staircmd.md` | How the recorder, labeling, training/export and deployment scripts fit together |
+| `dataset/` | **Recorded demonstrations** (see [`dataset/README.md`](dataset/README.md)) |
+| `dataset/staircmd_v1/dataset/` | LeRobot v3.0 dataset: 83 Parquet files, 166 MP4 videos, `meta/events/` (Git LFS) |
+| `dataset/staircmd_v1/labeling/` | Label files and end-scene similarity scores |
+| `dataset/staircmd_v1/SHA256SUMS` | Checksums of the dataset and model files |
+| `policy/` | **Trained policy and exports** (see [`policy/README.md`](policy/README.md)) |
+| `policy/staircmd_v1/` | StairCmd v1: `staircmd_v1.onnx`, `staircmd_v1.json`, `staircmd_v1.pt` (Git LFS) |
+| `policy/staircmd_manual.md` | StairCmd data, training and supervised Pi deployment manual |
+| `report/` | **Reports & docs**: final report (docx/pdf), presentation, operation manual, preparation checklist (see [`report/README.md`](report/README.md)) |
+| `video/` | **Demonstration video** (Git LFS) |
 | `requirements-pi.txt` | Pi Python packages |
+
+> Note: the step-by-step command blocks earlier in this README still use the pre-reorganization paths (e.g. `pc/`, `pi/`, `artifacts/staircmd_v1/`, `data/staircmd_v1/`). Prepend the new top-level folder (`source_code/`, `policy/`, `dataset/`) when running them.
 
 ## 16. Authors and license
 
