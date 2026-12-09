@@ -1,0 +1,30 @@
+{
+ "classes": [
+  "none",
+  "go_forward",
+  "left_move",
+  "right_move",
+  "climb_stairs",
+  "turn_left_small_step",
+  "turn_right_small_step"
+ ],
+ "ids": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "img_hw": {
+  "head": [
+   480,
+   640
+  ],
+  "leg": [
+   640,
+   480
+  ]
+ }
+}

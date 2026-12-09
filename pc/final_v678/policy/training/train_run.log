@@ -1,0 +1,55 @@
+train 8334 val 1933
+counts {'none': 1083, 'go_forward': 1342, 'left_move': 1166, 'right_move': 1216, 'climb_stairs': 1287, 'turn_left_small_step': 1016, 'turn_right_small_step': 1224}
+epoch 1/40 loss 0.896 val_acc 0.775 val_macro 0.782 (0.3 min) recall {'none': 1.0, 'go_forward': 0.99, 'left_move': 0.88, 'right_move': 0.6, 'climb_stairs': 0.55, 'turn_left_small_step': 0.84, 'turn_right_small_step': 0.61}
+epoch 2/40 loss 0.843 val_acc 0.698 val_macro 0.712 (0.6 min) recall {'none': 1.0, 'go_forward': 0.98, 'left_move': 1.0, 'right_move': 0.39, 'climb_stairs': 0.4, 'turn_left_small_step': 0.7, 'turn_right_small_step': 0.52}
+epoch 3/40 loss 0.530 val_acc 0.752 val_macro 0.777 (0.9 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 0.71, 'right_move': 0.35, 'climb_stairs': 0.79, 'turn_left_small_step': 0.81, 'turn_right_small_step': 0.77}
+epoch 4/40 loss 0.524 val_acc 0.752 val_macro 0.789 (1.2 min) recall {'none': 1.0, 'go_forward': 0.99, 'left_move': 1.0, 'right_move': 0.8, 'climb_stairs': 0.57, 'turn_left_small_step': 0.53, 'turn_right_small_step': 0.63}
+epoch 5/40 loss 0.370 val_acc 0.796 val_macro 0.820 (1.5 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.88, 'climb_stairs': 0.6, 'turn_left_small_step': 0.66, 'turn_right_small_step': 0.6}
+epoch 6/40 loss 0.485 val_acc 0.796 val_macro 0.809 (1.7 min) recall {'none': 1.0, 'go_forward': 0.99, 'left_move': 0.98, 'right_move': 0.64, 'climb_stairs': 0.69, 'turn_left_small_step': 0.79, 'turn_right_small_step': 0.57}
+epoch 7/40 loss 0.450 val_acc 0.842 val_macro 0.842 (2.0 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 0.99, 'right_move': 0.67, 'climb_stairs': 0.59, 'turn_left_small_step': 0.89, 'turn_right_small_step': 0.76}
+epoch 8/40 loss 0.333 val_acc 0.828 val_macro 0.833 (2.3 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 0.99, 'right_move': 0.82, 'climb_stairs': 0.61, 'turn_left_small_step': 0.84, 'turn_right_small_step': 0.57}
+epoch 9/40 loss 0.369 val_acc 0.834 val_macro 0.842 (2.6 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 0.99, 'right_move': 0.7, 'climb_stairs': 0.69, 'turn_left_small_step': 0.84, 'turn_right_small_step': 0.68}
+epoch 10/40 loss 0.293 val_acc 0.827 val_macro 0.839 (2.9 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 0.98, 'right_move': 0.78, 'climb_stairs': 0.65, 'turn_left_small_step': 0.8, 'turn_right_small_step': 0.67}
+epoch 11/40 loss 0.312 val_acc 0.839 val_macro 0.845 (3.1 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 0.97, 'right_move': 0.84, 'climb_stairs': 0.6, 'turn_left_small_step': 0.84, 'turn_right_small_step': 0.67}
+epoch 12/40 loss 0.349 val_acc 0.807 val_macro 0.815 (3.4 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.69, 'climb_stairs': 0.49, 'turn_left_small_step': 0.78, 'turn_right_small_step': 0.75}
+epoch 13/40 loss 0.279 val_acc 0.826 val_macro 0.834 (3.7 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 0.99, 'right_move': 0.73, 'climb_stairs': 0.6, 'turn_left_small_step': 0.81, 'turn_right_small_step': 0.71}
+epoch 14/40 loss 0.312 val_acc 0.819 val_macro 0.828 (4.0 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.92, 'climb_stairs': 0.6, 'turn_left_small_step': 0.8, 'turn_right_small_step': 0.49}
+epoch 15/40 loss 0.294 val_acc 0.837 val_macro 0.844 (4.3 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 0.99, 'right_move': 0.71, 'climb_stairs': 0.61, 'turn_left_small_step': 0.83, 'turn_right_small_step': 0.77}
+epoch 16/40 loss 0.278 val_acc 0.830 val_macro 0.839 (4.6 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.76, 'climb_stairs': 0.61, 'turn_left_small_step': 0.81, 'turn_right_small_step': 0.69}
+epoch 17/40 loss 0.270 val_acc 0.818 val_macro 0.828 (4.9 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.68, 'climb_stairs': 0.56, 'turn_left_small_step': 0.79, 'turn_right_small_step': 0.77}
+epoch 18/40 loss 0.267 val_acc 0.823 val_macro 0.828 (5.1 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 0.99, 'right_move': 0.79, 'climb_stairs': 0.63, 'turn_left_small_step': 0.85, 'turn_right_small_step': 0.54}
+epoch 19/40 loss 0.263 val_acc 0.841 val_macro 0.841 (5.4 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.83, 'climb_stairs': 0.54, 'turn_left_small_step': 0.87, 'turn_right_small_step': 0.65}
+epoch 20/40 loss 0.264 val_acc 0.826 val_macro 0.838 (5.7 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.74, 'climb_stairs': 0.64, 'turn_left_small_step': 0.79, 'turn_right_small_step': 0.7}
+epoch 21/40 loss 0.268 val_acc 0.845 val_macro 0.849 (6.0 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.72, 'climb_stairs': 0.63, 'turn_left_small_step': 0.86, 'turn_right_small_step': 0.73}
+epoch 22/40 loss 0.269 val_acc 0.837 val_macro 0.843 (6.3 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.75, 'climb_stairs': 0.62, 'turn_left_small_step': 0.85, 'turn_right_small_step': 0.68}
+epoch 23/40 loss 0.265 val_acc 0.838 val_macro 0.843 (6.6 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 0.99, 'right_move': 0.77, 'climb_stairs': 0.62, 'turn_left_small_step': 0.85, 'turn_right_small_step': 0.66}
+epoch 24/40 loss 0.271 val_acc 0.843 val_macro 0.846 (6.9 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.72, 'climb_stairs': 0.61, 'turn_left_small_step': 0.87, 'turn_right_small_step': 0.73}
+epoch 25/40 loss 0.268 val_acc 0.833 val_macro 0.838 (7.2 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.74, 'climb_stairs': 0.59, 'turn_left_small_step': 0.85, 'turn_right_small_step': 0.69}
+epoch 26/40 loss 0.260 val_acc 0.839 val_macro 0.843 (7.5 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.71, 'climb_stairs': 0.62, 'turn_left_small_step': 0.86, 'turn_right_small_step': 0.71}
+epoch 27/40 loss 0.256 val_acc 0.837 val_macro 0.840 (7.8 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.77, 'climb_stairs': 0.59, 'turn_left_small_step': 0.86, 'turn_right_small_step': 0.66}
+epoch 28/40 loss 0.266 val_acc 0.837 val_macro 0.839 (8.1 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.73, 'climb_stairs': 0.58, 'turn_left_small_step': 0.87, 'turn_right_small_step': 0.7}
+epoch 29/40 loss 0.261 val_acc 0.839 val_macro 0.840 (8.4 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 0.99, 'right_move': 0.71, 'climb_stairs': 0.57, 'turn_left_small_step': 0.87, 'turn_right_small_step': 0.73}
+epoch 30/40 loss 0.267 val_acc 0.837 val_macro 0.839 (8.7 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.72, 'climb_stairs': 0.57, 'turn_left_small_step': 0.87, 'turn_right_small_step': 0.71}
+epoch 31/40 loss 0.257 val_acc 0.834 val_macro 0.837 (9.0 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.72, 'climb_stairs': 0.57, 'turn_left_small_step': 0.86, 'turn_right_small_step': 0.71}
+epoch 32/40 loss 0.260 val_acc 0.832 val_macro 0.837 (9.2 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.73, 'climb_stairs': 0.61, 'turn_left_small_step': 0.85, 'turn_right_small_step': 0.68}
+epoch 33/40 loss 0.257 val_acc 0.833 val_macro 0.837 (9.5 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.72, 'climb_stairs': 0.6, 'turn_left_small_step': 0.85, 'turn_right_small_step': 0.7}
+epoch 34/40 loss 0.263 val_acc 0.832 val_macro 0.834 (9.8 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.74, 'climb_stairs': 0.55, 'turn_left_small_step': 0.85, 'turn_right_small_step': 0.7}
+epoch 35/40 loss 0.265 val_acc 0.835 val_macro 0.837 (10.1 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.74, 'climb_stairs': 0.56, 'turn_left_small_step': 0.86, 'turn_right_small_step': 0.7}
+epoch 36/40 loss 0.261 val_acc 0.837 val_macro 0.838 (10.4 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.75, 'climb_stairs': 0.55, 'turn_left_small_step': 0.86, 'turn_right_small_step': 0.71}
+epoch 37/40 loss 0.262 val_acc 0.837 val_macro 0.837 (10.7 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.75, 'climb_stairs': 0.54, 'turn_left_small_step': 0.87, 'turn_right_small_step': 0.71}
+epoch 38/40 loss 0.269 val_acc 0.834 val_macro 0.836 (11.0 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.73, 'climb_stairs': 0.56, 'turn_left_small_step': 0.86, 'turn_right_small_step': 0.7}
+epoch 39/40 loss 0.259 val_acc 0.834 val_macro 0.837 (11.2 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.73, 'climb_stairs': 0.57, 'turn_left_small_step': 0.86, 'turn_right_small_step': 0.71}
+epoch 40/40 loss 0.260 val_acc 0.834 val_macro 0.836 (11.5 min) recall {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.73, 'climb_stairs': 0.57, 'turn_left_small_step': 0.86, 'turn_right_small_step': 0.7}
+
+best val macro 0.849 acc 0.845
+confusion (rows true, cols pred): ['none', 'go_forward', 'left_move', 'right_move', 'climb_stairs', 'turn_left_small_step', 'turn_right_small_step']
+[[184   0   0   0   0   0   0]
+ [  0 158   0   0   0   0   0]
+ [  0   0 334   0   0   0   0]
+ [  0   0   2 205  48   0  29]
+ [  0   6  17  18 135  11  26]
+ [  0   0  33   3  30 416   2]
+ [  0   5   7  30  33   0 201]]
+per-class recall: {'none': 1.0, 'go_forward': 1.0, 'left_move': 1.0, 'right_move': 0.722, 'climb_stairs': 0.634, 'turn_left_small_step': 0.86, 'turn_right_small_step': 0.728}
+finished
+

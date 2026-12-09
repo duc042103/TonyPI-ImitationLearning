@@ -2,20 +2,20 @@
 
 Code and reporting files for collecting demonstrations, preparing training data, training a robot policy, and running supervised trials on TonyPi Pro.
 
-> **Evidence status:** the uploaded source bundle does not include the dataset, training logs, or checkpoints. The report and slides mark those items as pending rather than claiming final performance.
+> **Final policy bundle:** source code, labels, validation evidence, and a Pi deployment policy for dataset v678 are documented below. The 5.5 GB video dataset and binary model files are too large for this repository update and must be stored externally; see `data/README.md` and `artifacts/README.md`.
 
 ## Repository map
 
 ```text
-pc/                  Workstation-side training, data inspection, export and replay tools
+pc/                  Workstation-side tools, including the final v678 policy pipeline
 pc/tonypi_project/   Workstation mirror of robot-side collection and deployment utilities
 pi/                  Raspberry Pi data collection, dataset checks and deployment tools
 new_policy/          Experimental policy that uses recent command history
 tools/               Dataset and command plotting utilities
-docs/                Report, presentation, operation manual and evidence placeholders
+docs/                Report, presentation, existing operation manual and v678 policy manual
 configs/             Reproduction configuration template
-data/                Dataset placeholder; add the versioned dataset or its external link
-artifacts/           Training logs and selected checkpoint links
+data/v678/           v678 labels and metadata; large video/parquet files are external
+artifacts/v678/      v678 ONNX input metadata; binary model is external
 media/               Demo video
 requirements-pi.txt  Raspberry Pi Python runtime packages
 ```
@@ -69,7 +69,7 @@ sudo usermod -aG video,dialout "$USER"
 sudo reboot
 ```
 
-After reboot, sign in to GitHub with access to this private repository and run:
+After reboot, clone the public repository and run:
 
 ```bash
 git clone https://github.com/duc042103/tonypi-stair-climbing.git ~/tonypi-stair-climbing
@@ -80,7 +80,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements-pi.txt
 ```
 
-The Pi code imports `hiwonder.ActionGroupControl`; the vendor SDK is not part of this repository and must be available from the approved TonyPi robot image. The package set and instructions are in [`docs/operation_manual.pptx`](docs/operation_manual.pptx). Ubuntu provides `python3-opencv` for ARM64, and ONNX Runtime lists the CPU package for Linux ARM64; check the installed Ubuntu/Python versions before finalizing a frozen environment.
+The Pi code imports `hiwonder.ActionGroupControl`; the vendor SDK is not part of this repository and must be available from the approved TonyPi robot image. See [`docs/operation_manual.pptx`](docs/operation_manual.pptx) for the project setup and [`docs/policy_v678_manual.md`](docs/policy_v678_manual.md) for the final v678 policy procedure. Ubuntu provides `python3-opencv` for ARM64, and ONNX Runtime lists the CPU package for Linux ARM64; check the installed Ubuntu/Python versions before finalizing a frozen environment.
 
 Check camera device mapping and Python imports before running hardware scripts:
 
@@ -102,6 +102,16 @@ If the model viewer is used, connect the operator laptop to the same Wi-Fi/LAN a
 4. Validate episode boundaries, timestamps, sensor ranges, camera streams and action tracking.
 5. Train candidate policies, compare held-out results and record the selected checkpoint.
 6. Deploy in supervised trials, log every attempt and summarize outcomes.
+
+## Final v678 command policy
+
+The supplied final bundle describes a LeRobot v3 dataset with **83 episodes and 99,014 frames**. The command classifier was trained from 10,267 selected samples and predicts seven classes: `none`, `go_forward`, `left_move`, `right_move`, `climb_stairs`, `turn_left_small_step`, and `turn_right_small_step`.
+
+The supplied training log reports validation accuracy **0.845** and macro recall **0.849**. Validation used episodes 35–39, 45, 49, 52, 53, 70, 74, 79, and 81. Recall is weaker for `climb_stairs` (0.634), `right_move` (0.722), and `turn_right_small_step` (0.728). These are offline validation results, not physical stair trial results.
+
+Scripts and labels are in `pc/final_v678/`, selected label files and metadata are in `data/v678/`, and the ONNX input/class metadata is in `artifacts/v678/cmd_v678_tonypi.json`. The source `dataset_v678/meta/info.json` still reports the earlier 40-episode v6 totals; use the v678 figures above and the release-specific audit, not those stale totals. The full MP4/Parquet data and binary `.onnx` / `.pt` models are not stored in this Git update.
+
+Use the [v678 policy manual](docs/policy_v678_manual.md) for workstation reproduction and supervised Raspberry Pi operation.
 
 ## Reproduction
 
@@ -139,12 +149,13 @@ Use the Pi-side deployment script that matches the selected model format. The co
 - `docs/project_presentation.pptx` — project presentation.
 - `docs/operation_manual.pptx` — supervised operation instructions.
 - `media/demo_tonyPI.mp4` — demonstration video.
-- `data/README.md` — dataset upload/link placeholder.
-- `artifacts/README.md` — logs and checkpoint upload/link placeholder.
+- `data/README.md` — v678 dataset contents and external storage requirements.
+- `artifacts/README.md` — v678 checkpoint and model storage requirements.
+- `docs/policy_v678_manual.md` — v678 data, training and supervised Pi deployment procedure.
 
-## Pending evidence
+## Remaining evaluation evidence
 
-The interim project slides show one 669-frame, 44.5-second recording at 15 fps and propose a ten-trial evaluation with a 45-second timeout. These are not the final dataset count or measured policy results. Replace the marked fields in the report, presentation and configuration template only after the dataset, training run and physical trial log are available.
+The v678 offline training metrics and selected class recalls are included above and in `pc/final_v678/policy/training/train_run.log`. The supplied bundle does not include a physical trial log or the large video and binary model files, so no real-robot success rate is claimed. The existing report, presentation and PowerPoint operation manual were not regenerated from this bundle.
 
 ## License and attribution
 
