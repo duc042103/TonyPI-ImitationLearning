@@ -16,10 +16,10 @@ import onnxruntime as ort
 sys.path.insert(0, '/home/pai/Downloads')
 from train_cmd_full import Net  # noqa: E402
 
-CKPT = '/home/pai/Downloads/v678_train/out/best.pt'
+CKPT = '/home/pai/Downloads/staircmd_train/out/best.pt'
 CACHE = '/home/pai/Downloads/v67_train/cache'
-OUT_DIR = '/tmp/claude-1000/s/332726205132/scratchpad/onnx_v678'
-OUT = OUT_DIR + '/cmd_v678_tonypi.onnx'
+OUT_DIR = '/tmp/claude-1000/s/332726205132/scratchpad/onnx_staircmd'
+OUT = OUT_DIR + '/staircmd_v1.onnx'
 HEAD_HW = (480, 640)
 LEG_HW = (640, 480)
 

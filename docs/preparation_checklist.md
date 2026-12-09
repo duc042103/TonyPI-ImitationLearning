@@ -4,13 +4,13 @@ Use this checklist before recording data, training, or running a policy. Trainin
 
 ## Ubuntu training workstation
 
-- [ ] Ubuntu x86_64 and a CUDA-capable GPU compatible with PyTorch in `pc/final_v678/policy/training/train.py`; the script uses CUDA and bfloat16.
-- [ ] Enough free disk space for the v678 dataset (about 5.4 GB raw) and image cache/training outputs; the cache may be larger than the raw dataset.
+- [ ] Ubuntu x86_64 and a CUDA-capable GPU compatible with PyTorch in `pc/staircmd/policy/training/train.py`; the script uses CUDA and bfloat16.
+- [ ] Enough free disk space for the StairCmd v1 dataset (about 5.4 GB raw) and image cache/training outputs; the cache may be larger than the raw dataset.
 - [ ] Python and packages compatible with the source: PyTorch/torchvision, NumPy, pandas, PyArrow, OpenCV, ffmpeg, and ONNX Runtime for export/comparison.
 - [ ] Git and Git LFS installed; after cloning the repository, run `git lfs pull` to retrieve video, Parquet, and model files.
 - [ ] Correct dataset version selected; record checksums, episode split, and run logs.
-- [ ] Update hard-coded `/home/pai/Downloads/v678_train` paths if using a different machine or directory.
-- [ ] Use validation episodes 35–39, 45, 49, 52, 53, 70, 74, 79, and 81 when comparing with the v678 log.
+- [ ] Update hard-coded `/home/pai/Downloads/staircmd_train` paths if using a different machine or directory.
+- [ ] Use validation episodes 35–39, 45, 49, 52, 53, 70, 74, 79, and 81 when comparing with the StairCmd v1 log.
 
 ## TonyPi robot and Raspberry Pi
 
@@ -20,7 +20,7 @@ Use this checklist before recording data, training, or running a policy. Trainin
 - [ ] The board SDK can read servos and IMU through `/dev/ttyAMA0`; no other service is holding the serial stream.
 - [ ] The joystick is recognized; run `deploy_joystick.py --show-buttons` to confirm MODE/L1 and the other button mappings.
 - [ ] OpenCV, NumPy, pygame, and ONNX Runtime are compatible with the OS/CPU; verify imports before enabling the robot.
-- [ ] `cmd_v678_tonypi.onnx` and the same-export JSON are in the same directory; the `.pt` checkpoint is only needed on the training machine.
+- [ ] `staircmd_v1.onnx` and the same-export JSON are in the same directory; the `.pt` checkpoint is only needed on the training machine.
 - [ ] Deployment scripts and imported modules (`record_newformat.py`, `deploy_v67_live.py`) come from the same revision.
 
 ## Course and physical safety
@@ -42,4 +42,4 @@ Use this checklist before recording data, training, or running a policy. Trainin
 
 ## Items to verify
 
-Dataset v678 contains 83 episodes and 99,014 frames. `data/v678/dataset_v678/meta/info.json` still reports the old v6 totals (40 episodes, 36,086 frames). The dataset records 16 servo-state channels, while the report's platform description mentions 17 degrees of freedom. Confirm the hardware channel mapping before finalizing the report.
+The StairCmd v1 dataset contains 83 episodes and 99,014 frames. `data/staircmd_v1/dataset/meta/info.json` still reports the old v6 totals (40 episodes, 36,086 frames). The dataset records 16 servo-state channels, while the report's platform description mentions 17 degrees of freedom. Confirm the hardware channel mapping before finalizing the report.

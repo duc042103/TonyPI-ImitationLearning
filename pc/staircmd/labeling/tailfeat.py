@@ -1,6 +1,6 @@
 import av, numpy as np, cv2, glob, pandas as pd, sys, os
 from multiprocessing import Pool
-R='/home/pai/Downloads/v678_train'
+R='/home/pai/Downloads/staircmd_train'
 def work(ep):
     n=int(len(pd.read_parquet(f'{R}/data/chunk-000/file-{ep:03d}.parquet',columns=['index'])))
     keep=set(range(n-60,n)); fr={}

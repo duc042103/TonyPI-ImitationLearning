@@ -4,7 +4,7 @@
 Dieu khien robot bang TAY CAM, bam nut MODE de BAT/TAT che do POLICY (model tu chay).
 
     sudo systemctl stop --no-block tonypi joystick; sleep 1; sudo systemctl kill -s SIGKILL tonypi joystick
-    cd /home/pi/TonyPi/data_collection && python3 deploy_joystick.py --model /home/pi/cmd/cmd_v678_tonypi.onnx
+    cd /home/pi/TonyPi/data_collection && python3 deploy_joystick.py --model /home/pi/cmd/staircmd_v1.onnx
 
 Che do THU CONG (mac dinh, giong luc record):
     D-pad / can trai : tien (giu de di), lui, buoc ngang trai/phai

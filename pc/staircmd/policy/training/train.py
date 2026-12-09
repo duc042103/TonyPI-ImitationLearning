@@ -6,7 +6,7 @@ import torch.nn.functional as F
 sys.path.insert(0, '/home/pai/Downloads')
 from train_cmd_full import Net, to_tensor  # noqa
 
-ROOT = '/home/pai/Downloads/v678_train'
+ROOT = '/home/pai/Downloads/staircmd_train'
 C = os.path.join(ROOT, 'cache')
 OUT = os.path.join(ROOT, 'out')
 os.makedirs(OUT, exist_ok=True)

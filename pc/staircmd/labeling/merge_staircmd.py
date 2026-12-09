@@ -1,7 +1,7 @@
-"""v678_train = v67_train (symlink, ep 0..66) + v8 (ep += 67, index += 64328)."""
+"""staircmd_train = v67_train (symlink, ep 0..66) + v8 (ep += 67, index += 64328)."""
 import os, shutil
 import pandas as pd
-V67='/home/pai/Downloads/v67_train'; V8='/home/pai/Downloads/v8_raw'; OUT='/home/pai/Downloads/v678_train'
+V67='/home/pai/Downloads/v67_train'; V8='/home/pai/Downloads/v8_raw'; OUT='/home/pai/Downloads/staircmd_train'
 OFF_EP=67; OFF_IDX=64328
 for sub in ('data/chunk-000','meta/events','videos/observation.images.head/chunk-000','videos/observation.images.leg/chunk-000'):
     os.makedirs(f'{OUT}/{sub}',exist_ok=True)

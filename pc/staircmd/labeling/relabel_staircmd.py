@@ -1,11 +1,11 @@
 import json, numpy as np, pandas as pd, sys
 TAU=float(sys.argv[1]) if len(sys.argv)>1 else 0.30
-R='/home/pai/Downloads/v678_train'
+R='/home/pai/Downloads/staircmd_train'
 z=np.load('tail.npz')
 def feat(x):
     v=x.reshape(len(x),-1).astype(np.float32); v-=v.mean(1,keepdims=True); return v/np.linalg.norm(v,axis=1,keepdims=True)
 ref=feat(np.concatenate([z['small%d'%e][-10:] for e in (80,81,82)])).mean(0); ref/=np.linalg.norm(ref)
-s=pd.read_csv('s678_all.csv'); s=s[s.label!='none']          # bo none cu (rule ket thuc)
+s=pd.read_csv('staircmd_samples_all.csv'); s=s[s.label!='none']          # bo none cu (rule ket thuc)
 import glob, os
 d=pd.concat([pd.read_parquet(f,columns=['episode_index','frame_index','timestamp','busy']) for f in sorted(glob.glob(R+'/data/chunk-000/*.parquet'))])
 rows=[]
@@ -23,7 +23,7 @@ for ep,g in d.groupby('episode_index'):
         if f in sm and sm[f]>=TAU: rows.append((int(ep),f,round(float(t[i]),3),'none',0))
 n=pd.DataFrame(rows,columns=['episode','frame_index','t','label','busy'])
 out=pd.concat([s,n]).sort_values(['episode','frame_index']).reset_index(drop=True)
-out.to_csv('s678_all2.csv',index=False)
+out.to_csv('staircmd_samples_all2.csv',index=False)
 print('tau',TAU,'none',len(n),'eps with none',n.episode.nunique()); print(out.label.value_counts().to_string())
 print('none per ep:',n.groupby('episode').size().to_dict())
 

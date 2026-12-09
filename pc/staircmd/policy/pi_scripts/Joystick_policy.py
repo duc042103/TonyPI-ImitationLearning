@@ -24,7 +24,7 @@ board = rrc.Board()
 # Bam MODE hoac START lan nua: dung policy, bat lai tonypi. Moi loi cua phan policy deu duoc bat,
 # khong anh huong phan dieu khien thu cong goc.
 sys.path.insert(0, '/home/pi/TonyPi/data_collection')
-POLICY_MODEL = os.environ.get('POLICY_MODEL', '/home/pi/cmd/cmd_v678_tonypi.onnx')
+POLICY_MODEL = os.environ.get('POLICY_MODEL', '/home/pi/cmd/staircmd_v1.onnx')
 MODE_BUTTON = int(os.environ.get('MODE_BUTTON', '12'))   # sai chi so: xem log '(nut so N chua gan)'
 policy_runner = None
 policy_active = False

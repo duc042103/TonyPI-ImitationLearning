@@ -4,7 +4,7 @@ import av
 import numpy as np
 import pandas as pd
 
-ROOT = '/home/pai/Downloads/v678_train'
+ROOT = '/home/pai/Downloads/staircmd_train'
 OUT = os.path.join(ROOT, 'cache')
 LABELS = ['none', 'go_forward', 'left_move', 'right_move', 'climb_stairs',
           'turn_left_small_step', 'turn_right_small_step']
