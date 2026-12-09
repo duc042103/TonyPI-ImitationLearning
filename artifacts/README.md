@@ -1,7 +1,5 @@
 # v678 policy artifacts
 
-The supplied run log is available at `pc/final_v678/policy/training/train_run.log`; the class order and camera dimensions are recorded in `artifacts/v678/cmd_v678_tonypi.json`.
+The selected ONNX model (`v678/cmd_v678_tonypi.onnx`, about 45.9 MB) and PyTorch checkpoint (`v678/best_v678.pt`, about 45.9 MB) are included and stored with Git LFS. Their matching input/class metadata is `v678/cmd_v678_tonypi.json`. Install Git LFS and run `git lfs pull` before deployment. Verify the ONNX model and metadata belong to the same export.
 
-The ONNX model (about 45.9 MB) and PyTorch checkpoint (about 45.9 MB) are not included in this Git update. Put the matching binary artifacts in an approved release or artifact store and add stable links plus SHA-256 checksums here. Keep the ONNX file and its JSON metadata together and verify they belong to the same v678 export before deployment.
-
-Offline validation in the supplied log: accuracy 0.845, macro recall 0.849. This is not evidence of successful physical stair climbing.
+The supplied run log is in `pc/final_v678/policy/training/train_run.log`. Offline validation reports accuracy 0.845 and macro recall 0.849. These offline metrics are not evidence of successful physical stair climbing. Dataset and model SHA-256 checksums are in `data/v678/SHA256SUMS`.

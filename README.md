@@ -2,7 +2,7 @@
 
 Code and reporting files for collecting demonstrations, preparing training data, training a robot policy, and running supervised trials on TonyPi Pro.
 
-> **Final policy bundle:** source code, labels, validation evidence, and a Pi deployment policy for dataset v678 are documented below. The 5.5 GB video dataset and binary model files are too large for this repository update and must be stored externally; see `data/README.md` and `artifacts/README.md`.
+> **v678 release bundle:** source code, labels, validation evidence, the complete 83-episode dataset, and the selected ONNX/PyTorch models are included. MP4, Parquet, ONNX, and PT binaries use Git LFS; install Git LFS before cloning or pulling.
 
 ## Repository map
 
@@ -14,8 +14,8 @@ new_policy/          Experimental policy that uses recent command history
 tools/               Dataset and command plotting utilities
 docs/                Report, presentation, existing operation manual and v678 policy manual
 configs/             Reproduction configuration template
-data/v678/           v678 labels and metadata; large video/parquet files are external
-artifacts/v678/      v678 ONNX input metadata; binary model is external
+data/v678/           v678 labels, metadata, and complete dataset (large files via Git LFS)
+artifacts/v678/      v678 ONNX input metadata and ONNX/PyTorch models (Git LFS)
 media/               Demo video
 requirements-pi.txt  Raspberry Pi Python runtime packages
 ```
@@ -72,7 +72,10 @@ sudo reboot
 After reboot, clone the public repository and run:
 
 ```bash
+git lfs install
 git clone https://github.com/duc042103/tonypi-stair-climbing.git ~/tonypi-stair-climbing
+cd ~/tonypi-stair-climbing
+git lfs pull
 cd ~/tonypi-stair-climbing
 python3 -m venv --system-site-packages .venv
 source .venv/bin/activate
@@ -109,7 +112,7 @@ The supplied final bundle describes a LeRobot v3 dataset with **83 episodes and 
 
 The supplied training log reports validation accuracy **0.845** and macro recall **0.849**. Validation used episodes 35–39, 45, 49, 52, 53, 70, 74, 79, and 81. Recall is weaker for `climb_stairs` (0.634), `right_move` (0.722), and `turn_right_small_step` (0.728). These are offline validation results, not physical stair trial results.
 
-Scripts and labels are in `pc/final_v678/`, selected label files and metadata are in `data/v678/`, and the ONNX input/class metadata is in `artifacts/v678/cmd_v678_tonypi.json`. The source `dataset_v678/meta/info.json` still reports the earlier 40-episode v6 totals; use the v678 figures above and the release-specific audit, not those stale totals. The full MP4/Parquet data and binary `.onnx` / `.pt` models are not stored in this Git update.
+Scripts and labels are in `pc/final_v678/`, the full dataset is under `data/v678/dataset_v678/`, and the ONNX input/class metadata plus ONNX and PyTorch model files are under `artifacts/v678/`. Large media, Parquet, and model files are stored as Git LFS objects. The source `dataset_v678/meta/info.json` still reports the earlier 40-episode v6 totals; use the v678 figures above and the release-specific audit, not those stale totals. See `data/v678/SHA256SUMS` for dataset and model checksums.
 
 Use the [v678 policy manual](docs/policy_v678_manual.md) for workstation reproduction and supervised Raspberry Pi operation.
 
@@ -149,13 +152,13 @@ Use the Pi-side deployment script that matches the selected model format. The co
 - `docs/project_presentation.pptx` — project presentation.
 - `docs/operation_manual.pptx` — supervised operation instructions.
 - `media/demo_tonyPI.mp4` — demonstration video.
-- `data/README.md` — v678 dataset contents and external storage requirements.
+- `data/README.md` — v678 dataset contents, Git LFS and checksums.
 - `artifacts/README.md` — v678 checkpoint and model storage requirements.
 - `docs/policy_v678_manual.md` — v678 data, training and supervised Pi deployment procedure.
 
 ## Remaining evaluation evidence
 
-The v678 offline training metrics and selected class recalls are included above and in `pc/final_v678/policy/training/train_run.log`. The supplied bundle does not include a physical trial log or the large video and binary model files, so no real-robot success rate is claimed. The existing report, presentation and PowerPoint operation manual were not regenerated from this bundle.
+The v678 offline training metrics and selected class recalls are included above and in `pc/final_v678/policy/training/train_run.log`. The supplied bundle does not include a physical trial log, so no real-robot success rate is claimed. The editable report is `docs/final_report.docx`; update it and the PDF when verified trial evidence is available. The manuals and slide decks are included under `docs/`.
 
 ## Authors
 
@@ -164,3 +167,10 @@ Tran Buu Thach Nguyen · Anh Duc Pham · Hung Le Nguyen
 ## License and attribution
 
 Add the project team's approved license and third-party notices before public release. Confirm whether the demo video and robot imagery may be shared publicly.
+
+## Preparation and code references
+
+- [`docs/preparation_checklist.md`](docs/preparation_checklist.md) — local Ubuntu workstation, TonyPi/Pi, joystick, stair course, model, and safety readiness.
+- [`docs/code_guide_v678.md`](docs/code_guide_v678.md) — how the recorder, v678 labeling, training/export, and Pi deployment scripts fit together.
+- [`docs/slide_redesign_prompt.md`](docs/slide_redesign_prompt.md) — a reusable prompt to redesign the operation manual and project presentation with stable typography and more diagrams.
+- [`docs/final_report.docx`](docs/final_report.docx) — editable report source; physical trial outcomes are still pending.

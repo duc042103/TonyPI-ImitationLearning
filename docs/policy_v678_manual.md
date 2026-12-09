@@ -10,7 +10,7 @@ The supplied validation log reports accuracy 0.845 and macro recall 0.849 on hel
 
 ## Dataset and workstation training
 
-The source bundle identifies dataset v678 as 83 episodes and 99,014 frames. It contains 10,267 training samples and 33,509 labeled samples. Raw Parquet files and camera videos are about 5.5 GB and are not in GitHub; retrieve the complete versioned dataset from its approved external location before rebuilding.
+The source bundle identifies dataset v678 as 83 episodes and 99,014 frames. It contains 10,267 training samples and 33,509 labeled samples. The complete dataset is included at `data/v678/dataset_v678/` (83 Parquet files and 166 camera videos) using Git LFS. Install Git LFS and run `git lfs pull` before rebuilding.
 
 1. Inspect `data/v678/README.md` (repository `data/README.md`) for the stale v6 metadata warning. Do not use the 40-episode count in the carried-over `meta/info.json` as v678's total.
 2. Use the scripts in `pc/final_v678/labeling/` to regenerate or revise labels only after confirming their paths and event schema match the dataset copy.
@@ -19,7 +19,7 @@ The source bundle identifies dataset v678 as 83 episodes and 99,014 frames. It c
 
 ## Raspberry Pi preparation
 
-The runtime scripts are in `pc/final_v678/policy/pi_scripts/`. They require the TonyPi vendor `hiwonder` SDK, working head and leg cameras, servo/IMU access, a supported `pygame` controller, OpenCV, NumPy, and ONNX Runtime for the Pi's OS and CPU architecture. The supplied folder does not include the vendor SDK or binary ONNX model.
+The runtime scripts are in `pc/final_v678/policy/pi_scripts/`. They require the TonyPi vendor `hiwonder` SDK, working head and leg cameras, servo/IMU access, a supported `pygame` controller, OpenCV, NumPy, and ONNX Runtime for the Pi's OS and CPU architecture. The repository includes the ONNX model at `artifacts/v678/cmd_v678_tonypi.onnx` and matching metadata JSON. Download Git LFS objects before copying them to the Pi. The vendor SDK is not part of this repository and must be installed from the approved TonyPi robot image.
 
 1. Install the vendor SDK and compatible runtime packages using the robot's supported software image. Confirm both camera devices, servo/IMU reads, joystick input, and model loading before allowing a policy action.
 2. Copy the complete `policy/pi_scripts` folder to one directory on the Pi so its Python imports resolve. Place the v678 ONNX file and its matching JSON together in an accessible model directory.
